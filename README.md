@@ -50,3 +50,7 @@ The suite verifies API and asset delivery, telemetry scenarios, field validation
 ## Hosting
 
 Use a Python host with a persistent writable volume. Run `python3 app.py` with `HOST=0.0.0.0`, the host-assigned `PORT` and `OPSPULSE_DB` set to a database path on the volume. Configure `/api/health` for health checks. This is a single-instance demo. Its write controls are shared by visitors, so use synthetic data and restrict access if the demo is exposed outside a trusted audience.
+
+### Vercel deployment
+
+Import this repository as an isolated project and connect a dedicated private Vercel Blob store with its server-side read-write token enabled. The WSGI adapter opens a temporary SQLite copy per request and saves writes to the private store. Conditional writes detect overlapping updates and return HTTP 409 so one visitor cannot silently overwrite another visitor's changes.
