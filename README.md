@@ -54,3 +54,14 @@ Use a Python host with a persistent writable volume. Run `python3 app.py` with `
 ### Vercel deployment
 
 Import this repository as an isolated project and connect a dedicated private Vercel Blob store with its server-side read-write token enabled. The WSGI adapter opens a temporary SQLite copy per request and saves writes to the private store. Conditional writes detect overlapping updates and return HTTP 409 so one visitor cannot silently overwrite another visitor's changes.
+
+## Beginner terminology
+
+- **Latency (ms):** how long a simulated request takes. 500 ms is half a second.
+- **Error rate (%):** the fraction of requests failing, expressed as a percentage; 3% means roughly 3 of 100 requests.
+- **Service health:** a status calculated from the latest sample, not from the incident log.
+- **Incident:** a tracked issue with a severity and a lifecycle. Recovery of telemetry does not automatically resolve an incident.
+- **Severity:** SEV-1, SEV-2 and SEV-3 are labels selected when reporting an incident. This demo does not infer them from telemetry.
+- **Timeline:** the persisted history of incident state changes, from Open to Investigating to Resolved.
+
+For an interview, describe the data as simulated and distinguish the latest sample from the twelve-point chart. This is not a live monitoring integration.
