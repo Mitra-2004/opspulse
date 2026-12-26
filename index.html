@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OpsPulse · Service health</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="shell bar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">∿</span> OpsPulse</a>
+    <nav aria-label="Dashboard sections"><a href="#services">Services</a><a href="#incidents">Incidents</a></nav>
+    <span class="demo">● Simulated telemetry</span>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="heading">
+      <div><h1 id="heading">Operations overview</h1><p>Review service health and triage incidents in the demo environment.</p></div>
+      <button class="primary" id="open-form">＋ Report incident</button>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="summary" id="summary" aria-label="Health summary"></section>
+    <section id="services">
+      <div class="section-head">
+        <div><h2>Service health</h2><p>Latest simulated sample · last 12 samples shown</p></div>
+        <form id="simulate">
+          <select name="scenario" aria-label="Telemetry scenario">
+            <option value="degraded">Job Runner degradation</option>
+            <option value="recovered">Job Runner recovery</option>
+          </select>
+          <button>Run simulation</button>
+        </form>
+      </div>
+      <div class="services" id="service-list"></div>
+    </section>
+    <section id="incidents">
+      <div class="section-head"><div><h2>Incident log</h2><p>Open → Investigating → Resolved</p></div></div>
+      <div id="incident-list"></div>
+    </section>
+  </main>
+  <dialog id="incident-modal">
+    <form id="report">
+      <h2>Report incident</h2>
+      <label>Title<input name="title" required minlength="3" maxlength="100" placeholder="e.g. Queue processing delay"></label>
+      <label>Service<select name="service" id="service-select" required></select></label>
+      <label>Severity<select name="severity"><option>SEV-2</option><option>SEV-1</option><option>SEV-3</option></select></label>
+      <p id="form-error" role="alert"></p>
+      <div class="actions"><button type="button" id="close-form">Cancel</button><button class="primary">Create incident</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
